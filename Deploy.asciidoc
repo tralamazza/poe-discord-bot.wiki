@@ -1,0 +1,25 @@
+### Systemd service example
+
+```ini
+[Unit]
+Description=poe-discord-bot server
+After=network.target
+
+[Service]
+Type=simple
+User=http
+Restart=on-failure
+KillMode=mixed
+ExecStart=/usr/bin/node --no-warnings /srv/node/poe-discord-bot
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
+```
+
+ps: Adapt `user`, `ExecStart` accordingly.
+
+- Save it as `/etc/systemd/system/poe-discord-bot.service`
+- Reload rules `sudo systemctl daemon-reload`
+- Start the service `sudo systemctl start poe-discord-bot`
+- Make it start on boot `sudo systemctl enable poe-discord-bot`
